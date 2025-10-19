@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSphere | Modern E-commerce</title>
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(0,0,0,0.8);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #aaa;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      background: #ccc;
+    }
+
+    #welcomeText {
+      color: #fff;
+      font-weight: 500;
+      margin-right: 15px;
+    }
+
+    /* ---------- SECTION TITLE ---------- */
+    section {
+      margin: 40px 0;
+      padding: 0 40px;
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      border-left: 4px solid #fff;
+      padding-left: 10px;
+    }
+
+    /* ---------- HORIZONTAL SCROLL ---------- */
+    .scroll-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+    }
+
+    .scroll-container::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .scroll-container::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 4px;
+    }
+
+    /* ---------- PRODUCT CARD ---------- */
+    .card {
+      min-width: 200px;
+      background: #181818;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 25px rgba(255,255,255,0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 10px 15px;
+    }
+
+    .card-content h3 {
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+
+    .card-content p {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #aaa;
+      font-size: 0.9rem;
+      border-top: 1px solid #222;
+      margin-top: 50px;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #181818;
+      padding: 30px 40px;
+      border-radius: 16px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255,255,255,0.1);
+      animation: fadeIn 0.3s ease;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content h2 {
+      margin-bottom: 20px;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 10px;
+      background: #222;
+      color: #fff;
+    }
+
+    .modal-content button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 20px;
+      background: #fff;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .modal-content button:hover {
+      background: #ddd;
+    }
+
+    .modal-content p {
+      margin-top: 10px;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    .modal-content p span {
+      color: #fff;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ShopSphere</h1>
+    <nav>
+      <a href="#electronics">Electronics</a>
+      <a href="#clothes">Clothes</a>
+      <a href="#shoes">Shoes</a>
+    </nav>
+    <div class="auth-buttons">
+      <span id="welcomeText" style="display:none;"></span>
+      <button class="btn" id="loginBtn">Login</button>
+      <button class="btn" id="signupBtn">Sign Up</button>
+      <button class="btn" id="logoutBtn" style="display:none;">Logout</button>
+    </div>
+  </header>
+
+  <!-- ========== (Your product sections from before remain unchanged) ========== -->
+  <section id="electronics">
+    <h2>Electronics</h2>
+    <h3>Mobiles</h3>
+    <div class="scroll-container">
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=iPhone+15"><div class="card-content"><h3>iPhone 15</h3><p>$999</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Samsung+S24"><div class="card-content"><h3>Samsung S24</h3><p>$899</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=OnePlus+12"><div class="card-content"><h3>OnePlus 12</h3><p>$749</p></div></div>
+    </div>
+    <h3>Laptops</h3>
+    <div class="scroll-container">
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=MacBook+Pro" /><div class="card-content"><h3>MacBook Pro</h3><p>$1999</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Dell+XPS" /><div class="card-content"><h3>Dell XPS</h3><p>$1399</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=HP+Omen" /><div class="card-content"><h3>HP Omen</h3><p>$1299</p></div></div>
+    </div>
+
+    <h3>Accessories</h3>
+    <div class="scroll-container">
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=AirPods+Pro" /><div class="card-content"><h3>AirPods Pro</h3><p>$249</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Smart+Watch" /><div class="card-content"><h3>Smart Watch</h3><p>$199</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Power+Bank" /><div class="card-content"><h3>Power Bank</h3><p>$49</p></div></div>
+    </div>
+  </section>
+
+  </section>
+  <!-- Clothes Section -->
+  <section id="clothes">
+    <h2>Clothes</h2>
+
+    <h3>Men</h3>
+    <div class="scroll-container">
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=T-Shirt" /><div class="card-content"><h3>Cotton T-Shirt</h3><p>$29</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Jacket" /><div class="card-content"><h3>Leather Jacket</h3><p>$129</p></div></div>
+    </div>
+
+    <h3>Women</h3>
+    <div class="scroll-container">
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Dress" /><div class="card-content"><h3>Evening Dress</h3><p>$99</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Top" /><div class="card-content"><h3>Floral Top</h3><p>$39</p></div></div>
+    </div>
+
+    <h3>Kids</h3>
+    <div class="scroll-container">
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Kids+Tee" /><div class="card-content"><h3>Kids T-shirt</h3><p>$19</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Kids+Jacket" /><div class="card-content"><h3>Kids Jacket</h3><p>$49</p></div></div>
+    </div>
+  </section>
+
+  <!-- Shoes Section -->
+  <section id="shoes">
+    <h2>Shoes</h2>
+
+    <h3>Sports</h3>
+    <div class="scroll-container">
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Nike+Air" /><div class="card-content"><h3>Nike Air</h3><p>$120</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Adidas+UltraBoost" /><div class="card-content"><h3>Adidas UltraBoost</h3><p>$150</p></div></div>
+    </div>
+
+    <h3>Casual</h3>
+    <div class="scroll-container">
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Vans" /><div class="card-content"><h3>Vans Classic</h3><p>$75</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Converse" /><div class="card-content"><h3>Converse Chuck</h3><p>$70</p></div></div>
+    </div>
+
+    <h3>Formal</h3>
+    <div class="scroll-container">
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Oxford+Shoes" /><div class="card-content"><h3>Oxford Leather</h3><p>$110</p></div></div>
+      <div class="card"><img src="https://via.placeholder.com/200x160?text=Derby+Shoes" /><div class="card-content"><h3>Derby Shoes</h3><p>$105</p></div></div>
+    </div>
+  </section>
+  
+
+  <!-- (you can keep your other sections for Clothes and Shoes from before) -->
+
+  <footer>
+    © 2025 ShopSphere — Designed by Divyansh
+  </footer>
+
+  <!-- ========== LOGIN MODAL ========== -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeLogin">&times;</span>
+      <h2>Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email" />
+      <input type="password" id="loginPassword" placeholder="Password" />
+      <button id="loginSubmit">Login</button>
+      <p>Don't have an account? <span id="goToSignup">Sign Up</span></p>
+    </div>
+  </div>
+
+  <!-- ========== SIGNUP MODAL ========== -->
+  <div class="modal" id="signupModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeSignup">&times;</span>
+      <h2>Create Account</h2>
+      <input type="text" id="signupName" placeholder="Full Name" />
+      <input type="email" id="signupEmail" placeholder="Email" />
+      <input type="password" id="signupPassword" placeholder="Password" />
+      <button id="signupSubmit">Sign Up</button>
+      <p>Already have an account? <span id="goToLogin">Login</span></p>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Smooth scroll ---------- */
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute("href"));
+        window.scrollTo({ top: target.offsetTop - 70, behavior: "smooth" });
+      });
+    });
+
+    /* ---------- MODAL LOGIC ---------- */
+    const loginModal = document.getElementById("loginModal");
+    const signupModal = document.getElementById("signupModal");
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
+    const closeLogin = document.getElementById("closeLogin");
+    const closeSignup = document.getElementById("closeSignup");
+    const goToSignup = document.getElementById("goToSignup");
+    const goToLogin = document.getElementById("goToLogin");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const welcomeText = document.getElementById("welcomeText");
+
+    loginBtn.onclick = () => loginModal.classList.add("active");
+    signupBtn.onclick = () => signupModal.classList.add("active");
+    closeLogin.onclick = () => loginModal.classList.remove("active");
+    closeSignup.onclick = () => signupModal.classList.remove("active");
+    goToSignup.onclick = () => { loginModal.classList.remove("active"); signupModal.classList.add("active"); };
+    goToLogin.onclick = () => { signupModal.classList.remove("active"); loginModal.classList.add("active"); };
+
+    window.onclick = e => {
+      if (e.target === loginModal) loginModal.classList.remove("active");
+      if (e.target === signupModal) signupModal.classList.remove("active");
+    };
+
+    /* ---------- AUTHENTICATION ---------- */
+    const signupSubmit = document.getElementById("signupSubmit");
+    const loginSubmit = document.getElementById("loginSubmit");
+
+    // Register user
+    signupSubmit.onclick = () => {
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value.trim();
+
+      if (!name || !email || !password) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      if (users.find(u => u.email === email)) {
+        alert("Email already registered!");
+        return;
+      }
+
+      users.push({ name, email, password });
+      localStorage.setItem("users", JSON.stringify(users));
+      alert("Account created! Please login.");
+      signupModal.classList.remove("active");
+      loginModal.classList.add("active");
+    };
+
+    // Login user
+    loginSubmit.onclick = () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (user) {
+        localStorage.setItem("loggedInUser", JSON.stringify(user));
+        loginModal.classList.remove("active");
+        updateAuthUI();
+      } else {
+        alert("Invalid email or password!");
+      }
+    };
+
+    // Logout
+    logoutBtn.onclick = () => {
+      localStorage.removeItem("loggedInUser");
+      updateAuthUI();
+    };
+
+    // Update UI based on login state
+    function updateAuthUI() {
+      const user = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (user) {
+        welcomeText.textContent = `Hi, ${user.name}`;
+        welcomeText.style.display = "inline";
+        logoutBtn.style.display = "inline-block";
+        loginBtn.style.display = "none";
+        signupBtn.style.display = "none";
+      } else {
+        welcomeText.style.display = "none";
+        logoutBtn.style.display = "none";
+        loginBtn.style.display = "inline-block";
+        signupBtn.style.display = "inline-block";
+      }
+    }
+
+    // Keep user logged in on refresh
+    window.onload = updateAuthUI;
+  </script>
+</body>
+</html>
